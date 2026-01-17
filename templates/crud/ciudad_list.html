@@ -1,0 +1,53 @@
+{% extends 'crud/base.html' %}
+
+{% block page_title %}Listado de Ciudades{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2>Ciudades</h2>
+    <a href="{% url 'ciudad_create' %}" class="btn btn-primary">+ Nueva Ciudad</a>
+</div>
+
+{% if ciudades %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>País</th>
+                <th>Código</th>
+                <th>Descripción</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ciudad in ciudades %}
+                <tr>
+                    <td>{{ ciudad.id }}</td>
+                    <td>{{ ciudad.idPais.descripcion }}</td>
+                    <td>{{ ciudad.codigo }}</td>
+                    <td>{{ ciudad.descripcion }}</td>
+                    <td>
+                        {% if ciudad.isActive %}
+                            <span class="badge badge-active">Activo</span>
+                        {% else %}
+                            <span class="badge badge-inactive">Inactivo</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="actions">
+                            <a href="{% url 'ciudad_edit' ciudad.id %}" class="btn btn-warning btn-small">Editar</a>
+                            <a href="{% url 'ciudad_delete' ciudad.id %}" class="btn btn-danger btn-small">Eliminar</a>
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="empty-state">
+        <p>No hay ciudades registradas.</p>
+        <a href="{% url 'ciudad_create' %}" class="btn btn-primary">Crear la primera ciudad</a>
+    </div>
+{% endif %}
+{% endblock %}

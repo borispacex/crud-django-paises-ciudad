@@ -1,0 +1,51 @@
+{% extends 'crud/base.html' %}
+
+{% block page_title %}Listado de Países{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+    <h2>Países</h2>
+    <a href="{% url 'pais_create' %}" class="btn btn-primary">+ Nuevo País</a>
+</div>
+
+{% if paises %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Código</th>
+                <th>Descripción</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pais in paises %}
+                <tr>
+                    <td>{{ pais.id }}</td>
+                    <td>{{ pais.codigo }}</td>
+                    <td>{{ pais.descripcion }}</td>
+                    <td>
+                        {% if pais.isActive %}
+                            <span class="badge badge-active">Activo</span>
+                        {% else %}
+                            <span class="badge badge-inactive">Inactivo</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="actions">
+                            <a href="{% url 'pais_edit' pais.id %}" class="btn btn-warning btn-small">Editar</a>
+                            <a href="{% url 'pais_delete' pais.id %}" class="btn btn-danger btn-small">Eliminar</a>
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="empty-state">
+        <p>No hay países registrados.</p>
+        <a href="{% url 'pais_create' %}" class="btn btn-primary">Crear el primer país</a>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'crud/base.html' %}
+
+{% block page_title %}Confirmar eliminación{% endblock %}
+
+{% block content %}
+<h2>Eliminar Ciudad</h2>
+
+<div class="confirm-delete">
+    <h3>¿Está seguro de que desea eliminar esta ciudad?</h3>
+    <p><strong>{{ object.descripcion }}</strong> ({{ object.codigo }})</p>
+    <p style="color: #856404; margin-top: 10px;">Esta acción no se puede deshacer.</p>
+    
+    <div class="form-actions" style="margin-top: 20px;">
+        <form method="post" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Eliminar</button>
+        </form>
+        <a href="{% url 'ciudad_list' %}" class="btn" style="background: #6c757d; color: white;">Cancelar</a>
+    </div>
+</div>
+{% endblock %}
